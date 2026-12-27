@@ -151,7 +151,7 @@ export function buildLife(scene, city, L, sky) {
   const vkey = (x, z) => Math.floor(x / 14) * 4096 + Math.floor(z / 14), around = (x, z, n = 1) => { const o = []; for (let a = -n; a <= n; a++) for (let b = -n; b <= n; b++) { const l = vh.get(vkey(x + a * 14, z + b * 14)); if (l) o.push(...l); } return o; };
   // how deep two vehicles overlap: separating-axis test on their boxes; negative when apart
   const pen = (c, o) => { const [L1, W1] = HALF[c.n], [L2, W2] = HALF[o.n], dx = o.x - c.x, dz = o.z - c.z, C = Math.abs(Math.cos(o.h - c.h)), S = Math.abs(Math.sin(o.h - c.h)), f = (h, a, b) => { const s = Math.sin(h), k = Math.cos(h); return Math.min(a - Math.abs(dx * s + dz * k), b - Math.abs(dx * k - dz * s)); }; return Math.min(f(c.h, L1 + L2 * C + W2 * S, W1 + W2 * C + L2 * S), f(o.h, L2 + L1 * C + W1 * S, W2 + W1 * C + L1 * S)); };
-  const clash = (c, list) => { let m = -9; for (const o of list) { if (o === c || o.dead || Math.abs((o.y || 0) - (c.y || 0)) > 2.5) continue; if ((o.x - c.x) ** 2 + (o.z - c.z) ** 2 < 130) m = Math.max(m, pen(c, o)); } return m; };
+  const clash = (c, list) => { let m = -9; for (const o of list) { if (o === c || o.dead || Math.abs((o.y || 0) - (c.y || 0)) > 2.5) continue; if ((o.x - c.x) ** 2 + (o.z - c.z) ** 2 < 225) m = Math.max(m, pen(c, o)); } return m; };
   // speed this vehicle may do given what is in front of it; also obeys signals
   const drive = (c, want, list) => {
     const sn = Math.sin(c.h), cs = Math.cos(c.h), [L1, W1] = HALF[c.n]; c.red = 0;
