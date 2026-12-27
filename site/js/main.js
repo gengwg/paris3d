@@ -93,7 +93,7 @@ async function boot() {
   $('#card .x').addEventListener('click', () => card(null));
   places.forEach(p => { const b = document.createElement('button'); const f = () => { b.textContent = placeText(p).n; }; f(); onLang.push(f); b.addEventListener('click', () => go(p)); $('#list').append(b); });
   onLang.push(() => { showKeys(); if (shown) card(shown); if ($('#dp').open) drawBig(); });
-  SOURCES.forEach(([s, u], i) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; const f = () => { a.textContent = s; }; f(); onLang.push(f); li.append(a); $('#src').append(li); });
+  SOURCES.forEach(([s, u], i) => { const li = document.createElement('li'), a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; const f = () => { a.textContent = s.replace(/^OpenStreetMap contributors/, m => t(m)); }; f(); onLang.push(f); li.append(a); $('#src').append(li); });
 
   const navSize = new ResizeObserver(() => document.documentElement.style.setProperty('--nb', $('nav').offsetTop + $('nav').offsetHeight + 8 + 'px')); navSize.observe($('nav'));
 
